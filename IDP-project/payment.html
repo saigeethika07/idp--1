@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>BookNest - Payment</title>
+<style>
+  :root{--pink:#ff2d8a}
+  *{box-sizing:border-box}
+  body{ margin:0; font-family:Inter,Arial,sans-serif; background:url('https://images.unsplash.com/photo-1512820790803-83ca734da794') no-repeat center center/cover; color:var(--pink) }
+  .topbar{ width:100%; background:rgba(255,255,255,0.95); display:flex; align-items:center; justify-content:space-between; padding:12px 24px; box-shadow:0 6px 18px rgba(0,0,0,0.12); position:sticky; top:0; }
+  .brand{ font-size:20px; font-weight:700; color:var(--pink) }
+  nav a{ margin:0 10px; color:var(--pink); text-decoration:none; font-weight:700 }
+  .container{ max-width:800px; margin:36px auto; padding:0 20px; }
+  .panel{ background:#fff; border-radius:12px; padding:18px; box-shadow:0 10px 26px rgba(0,0,0,0.12) }
+  input{ width:100%; padding:10px; border-radius:8px; border:1px solid #eee; margin:8px 0 }
+  button{ background:var(--pink); color:white; border:none; padding:10px 14px; border-radius:8px; cursor:pointer; font-weight:700 }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">BookNest</div>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="cart.html">Cart</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="help.html">Help</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </nav>
+  </div>
+
+  <div class="container">
+    <div class="panel">
+      <h2 style="margin:0 0 8px; color:var(--pink)">Make a Payment (Demo)</h2>
+      <p style="color:#666">This is a demo payment form. No real payment will be processed.</p>
+
+      <div style="margin-top:12px">
+        <label>Cardholder name</label>
+        <input id="cardName" placeholder="Full name on card">
+        <label>Card number</label>
+        <input id="cardNumber" placeholder="4242 4242 4242 4242">
+        <div style="display:flex; gap:8px">
+          <input id="expiry" placeholder="MM/YY">
+          <input id="cvc" placeholder="CVC">
+        </div>
+        <div style="margin-top:12px; display:flex; gap:8px">
+          <button onclick="processPayment()">Pay now</button>
+          <button style="background:white; border:1px solid rgba(255,45,138,0.12); color:var(--pink)" onclick="goBack()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  if(!localStorage.getItem('bn_logged_in')){ alert('Please login'); window.location.href='login.html' }
+  function logout(){ localStorage.removeItem('bn_logged_in'); alert('Logged out'); window.location.href='login.html' }
+  function goBack(){ window.location.href='home.html' }
+  function processPayment(){
+    alert('Payment processed (demo). Thank you!');
+    // optionally clear cart
+    localStorage.setItem('bn_cart', JSON.stringify([]));
+    window.location.href='home.html';
+  }
+</script>
+</body>
+</html>

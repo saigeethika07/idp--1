@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BookNest - Digital Library</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.onload = function() {
+    const loggedIn = localStorage.getItem("booknestLoggedIn");
+    if (loggedIn !== "true") {
+        alert("Please login first!");
+        window.location.href = "login.html";
+    }
+}
+
+function logoutUser() {
+    localStorage.removeItem("booknestLoggedIn");
+    alert("You have logged out!");
+    window.location.href = "login.html";
+}
+</script>
+</head>
+<body>
+
+<header>BookNest - Digital Library</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="books.html">Books</a>
+    <a href="cart.html">Cart</a>
+    <a href="#" onclick="logoutUser()">Logout</a>
+</nav>
+
+<div class="welcome">
+    <h2>Welcome to BookNest</h2>
+    <p>Explore a wide range of educational books and novels. Enjoy seamless browsing, discover your next favorite book, and make your reading journey exciting with BookNest.</p>
+    <h3>Readers Experience</h3>
+    <p>📖 A Reader’s Joy 💫</p>
+    <p>Emma, an avid book lover, had been searching for the perfect bookstore—one that not only offered a vast collection but also made finding and purchasing books effortless. Then she landed on BookNest. With just a few clicks, her next adventure was on its way!</p>
+</div>
+
+<section class="categories">
+    <h2>Books by Category</h2>
+
+    <div class="category">
+        <h3>📘 Education</h3>
+        <div class="books">
+            <div class="book"><img src="edu1.jpg"><h4>Mathematics Made Easy</h4><button>Buy Now</button></div>
+            <div class="book"><img src="edu2.jpg"><h4>Science Explained</h4><button>Buy Now</button></div>
+            <div class="book"><img src="edu3.jpg"><h4>History Unfolded</h4><button>Buy Now</button></div>
+        </div>
+    </div>
+
+    <div class="category">
+        <h3>📗 Technology</h3>
+        <div class="books">
+            <div class="book"><img src="tech1.jpg"><h4>AI Revolution</h4><button>Buy Now</button></div>
+            <div class="book"><img src="tech2.jpg"><h4>Web Development</h4><button>Buy Now</button></div>
+            <div class="book"><img src="tech3.jpg"><h4>Cloud Computing</h4><button>Buy Now</button></div>
+        </div>
+    </div>
+</section>
+
+<footer>© 2025 BookNest | <a href="#">Privacy Policy</a> | Contact: 82454 48465</footer>
+</body>
+</html>

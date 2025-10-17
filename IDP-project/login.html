@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>BookNest - Login</title>
+<style>
+  :root{
+    --pink: #ff2d8a;
+    --soft-pink: #ffd7ec;
+    --white: #ffffff;
+    --box-width: 420px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: "Inter", Arial, sans-serif;
+    background: url('https://images.unsplash.com/photo-1512820790803-83ca734da794') no-repeat center center/cover;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:30px;
+  }
+  .panel{
+    width:var(--box-width);
+    background:var(--white);
+    border-radius:14px;
+    padding:28px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+    text-align:center;
+  }
+  h1{ color:var(--pink); margin:0 0 6px; font-size:28px;}
+  p.lead{ color:#333; margin:0 0 18px; font-size:14px;}
+  input[type=text], input[type=password], input[type=email]{
+    width:100%;
+    padding:12px 14px;
+    margin:10px 0;
+    border-radius:10px;
+    border:1px solid rgba(255,45,138,0.25);
+    font-size:14px;
+  }
+  .row{display:flex; gap:12px;}
+  button.primary{
+    width:100%;
+    margin-top:10px;
+    background:var(--pink);
+    color:white;
+    border:none;
+    padding:12px;
+    border-radius:10px;
+    font-weight:600;
+    cursor:pointer;
+    box-shadow:0 6px 14px rgba(255,45,138,0.25);
+  }
+  .muted{font-size:13px; color:#777; margin-top:12px;}
+  a.link{ color:var(--pink); text-decoration:none; font-weight:600; }
+  footer.brand{ margin-top:16px; color:#999; font-size:12px}
+  @media(max-width:480px){
+    .panel{ width:100%; padding:18px; border-radius:10px;}
+  }
+</style>
+</head>
+<body>
+  <div class="panel" role="main">
+    <h1>BookNest</h1>
+    <p class="lead">Welcome back — sign in to continue to your library</p>
+
+    <form id="loginForm" onsubmit="return login(event)">
+      <input id="email" type="email" placeholder="Email" required />
+      <input id="password" type="password" placeholder="Password" required />
+      <button class="primary" type="submit">Login</button>
+    </form>
+
+    <p class="muted">Don't have an account? <a class="link" href="signup.html">Create one</a></p>
+    <p class="muted">Demo credentials: demo@booknest.com / demo123</p>
+    <footer class="brand">© BookNest 2025</footer>
+  </div>
+
+<script>
+  // helper: prefill demo user if none exists
+  if(!localStorage.getItem('bn_users')) {
+    const demo = [{email:'demo@booknest.com', password:'demo123', name:'Demo User'}];
+    localStorage.setItem('bn_users', JSON.stringify(demo));
+  }
+
+  function login(e){
+    e.preventDefault();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const users = JSON.parse(localStorage.getItem('bn_users') || '[]');
+
+    const found = users.find(u => u.email.toLowerCase()===email.toLowerCase() && u.password===password);
+    if(found){
+      localStorage.setItem('bn_logged_in', JSON.stringify({email:found.email, name:found.name}));
+      // ensure cart exists
+      if(!localStorage.getItem('bn_cart')) localStorage.setItem('bn_cart', JSON.stringify([]));
+      window.location.href = 'home.html';
+    } else {
+      alert('Invalid email or password. Please try again.');
+    }
+    return false;
+  }
+
+  // if already logged in, go to home
+  if(localStorage.getItem('bn_logged_in')){
+    window.location.href = 'home.html';
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Main - BookNest</title>
+  <style>
+    body {
+      background: url('https://images.unsplash.com/photo-1512820790803-83ca734da794') no-repeat center center/cover;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      color: deeppink;
+    }
+    header {
+      background: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    header h1 {
+      color: deeppink;
+    }
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: deeppink;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    .content {
+      background-color: white;
+      width: 70%;
+      margin: 50px auto;
+      padding: 40px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    button {
+      background-color: deeppink;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>BookNest</h1>
+    <nav>
+      <a href="main.html">Home</a>
+      <a href="cart.html">My Cart</a>
+      <a href="help.html">Help</a>
+      <a href="login.html" onclick="logout()">Logout</a>
+    </nav>
+  </header>
+
+  <div class="content">
+    <h2>Welcome to BookNest!</h2>
+    <p>Explore your favorite books, manage your cart, and get instant help from our support team.</p>
+    <button onclick="window.location.href='cart.html'">Go to Cart</button>
+  </div>
+
+  <script>
+    function logout() {
+      alert("Logged out successfully!");
+      window.location.href = "login.html";
+    }
+
+    // Prevent access without login
+    if (!localStorage.getItem("email")) {
+      alert("Please login first!");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>

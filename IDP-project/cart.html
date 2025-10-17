@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>BookNest - Cart</title>
+<style>
+  :root{--pink:#ff2d8a;--white:#fff;--muted:#666}
+  *{box-sizing:border-box}
+  body{ margin:0; font-family:Inter,Arial,sans-serif; background:url('https://images.unsplash.com/photo-1512820790803-83ca734da794') no-repeat center center/cover; color:var(--pink) }
+  .topbar{ width:100%; background:rgba(255,255,255,0.95); display:flex; align-items:center; justify-content:space-between; padding:12px 24px; box-shadow:0 6px 18px rgba(0,0,0,0.12); position:sticky; top:0; }
+  .brand{ font-size:20px; font-weight:700; color:var(--pink) }
+  nav a{ margin:0 10px; color:var(--pink); text-decoration:none; font-weight:700 }
+  .container{ max-width:1000px; margin:32px auto; padding:0 20px; }
+  .panel{ background:#fff; border-radius:12px; padding:18px; box-shadow:0 10px 26px rgba(0,0,0,0.12) }
+  .cart-list{ margin-top:12px }
+  .item{ display:flex; gap:12px; align-items:center; padding:12px 0; border-bottom:1px solid #f4f4f4 }
+  .item img{ width:84px; height:64px; object-fit:cover; border-radius:8px }
+  .meta{ flex:1; text-align:left }
+  .meta h4{ margin:0 0 6px; color:var(--pink) }
+  .meta p{ margin:0; color:var(--muted); font-size:14px }
+  .controls{ display:flex; gap:8px; align-items:center }
+  .btn{ background:var(--pink); color:white; border:none; padding:8px 10px; border-radius:8px; cursor:pointer; font-weight:700 }
+  .outline{ background:white; border:1px solid rgba(255,45,138,0.18); color:var(--pink); padding:8px 10px; border-radius:8px; cursor:pointer }
+  .empty{ color:#777; padding:30px 0; text-align:center }
+  .totalLine{ display:flex; justify-content:space-between; margin-top:14px; align-items:center }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">BookNest</div>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="home.html#categories">Categories</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="payment.html">Payment</a>
+      <a href="help.html">Help</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </nav>
+  </div>
+
+  <div class="container">
+    <div class="panel">
+      <h2 style="margin:0 0 8px; color:var(--pink)">Your Cart</h2>
+      <div id="cartArea" class="cart-list"></div>
+      <div id="checkoutArea"></div>
+    </div>
+  </div>
+
+<script>
+  if(!localStorage.getItem('bn_logged_in')) { alert('Please login'); window.location.href='login.html' }
+  const cartArea = document.getElementById('cartArea');
+  const checkoutArea = document.getElementById('checkoutArea');
+
+  function renderCart(){
+    const cart = JSON.parse(localStorage.getItem('bn_cart')||'[]');
+    cartArea.innerHTML = '';
+    if(cart.length===0){
+      cartArea.innerHTML = '<div class="empty">Your cart is empty. Add some books from Home.</div>';
+      checkoutArea.innerHTML = '';
+      return;
+    }
+    let total = 0;
+    cart.forEach(item=>{
+      total += Number(item.price);
+      const div = document.createElement('div');
+      div.className='item';
+      div.innerHTML = `
+        <img src="${item.img}" alt="${item.title}">
+        <div class="meta">
+          <h4>${item.title}</h4>
+          <p>${item.category} • $${Number(item.price).toFixed(2)}</p>
+        </div>
+        <div class="controls">
+          <button class="outline" onclick="removeItem(${item.id})">Remove</button>
+        </div>
+      `;
+      cartArea.appendChild(div);
+    });
+    checkoutArea.innerHTML = `
+      <div class="totalLine">
+        <strong style="color:#333">Total</strong>
+        <strong style="color:var(--pink)">$${total.toFixed(2)}</strong>
+      </div>
+      <div style="margin-top:12px; display:flex; gap:10px">
+        <button class="btn" onclick="checkout()">Checkout</button>
+        <button class="outline" onclick="clearCart()">Clear cart</button>
+      </div>
+    `;
+  }
+
+  function removeItem(id){
+    let cart = JSON.parse(localStorage.getItem('bn_cart')||'[]');
+    cart = cart.filter(i=> i.id !== id);
+    localStorage.setItem('bn_cart', JSON.stringify(cart));
+    renderCart();
+  }
+  function clearCart(){ if(confirm('Clear entire cart?')){ localStorage.setItem('bn_cart','[]'); renderCart(); } }
+
+  function checkout(){
+    // simple simulated checkout
+    const cart = JSON.parse(localStorage.getItem('bn_cart')||'[]');
+    if(cart.length===0){ alert('Cart empty'); return; }
+    localStorage.setItem('bn_prev_order', JSON.stringify({items:cart, date:new Date()}));
+    localStorage.setItem('bn_cart', JSON.stringify([]));
+    alert('Checkout complete (demo). Thank you!');
+    window.location.href = 'home.html';
+  }
+
+  function logout(){ localStorage.removeItem('bn_logged_in'); alert('Logged out'); window.location.href='login.html' }
+
+  renderCart();
+</script>
+</body>
+</html>

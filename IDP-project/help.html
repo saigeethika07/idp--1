@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>BookNest - Help</title>
+<style>
+  :root{--pink:#ff2d8a}
+  *{box-sizing:border-box}
+  body{ margin:0; font-family:Inter,Arial,sans-serif; background:url('https://images.unsplash.com/photo-1512820790803-83ca734da794') no-repeat center center/cover; color:var(--pink) }
+  .topbar{ width:100%; background:rgba(255,255,255,0.95); display:flex; align-items:center; justify-content:space-between; padding:12px 24px; box-shadow:0 6px 18px rgba(0,0,0,0.12); position:sticky; top:0; }
+  .brand{ font-size:20px; font-weight:700; color:var(--pink) }
+  nav a{ margin:0 10px; color:var(--pink); text-decoration:none; font-weight:700 }
+  .container{ max-width:760px; margin:36px auto; padding:0 20px; }
+  .panel{ background:#fff; border-radius:12px; padding:18px; box-shadow:0 10px 26px rgba(0,0,0,0.12) }
+  .options{ display:flex; gap:12px; margin-top:12px; flex-wrap:wrap }
+  button{ background:var(--pink); color:white; border:none; padding:12px 16px; border-radius:10px; cursor:pointer; font-weight:700 }
+  .call{ background:white; color:var(--pink); border:1px solid rgba(255,45,138,0.12) }
+  /* chat modal */
+  #chatModal{ display:none; position:fixed; right:18px; bottom:18px; width:360px; max-width:92%; border-radius:12px; overflow:hidden; box-shadow:0 20px 50px rgba(0,0,0,0.2) }
+  #chatHeader{ background:var(--pink); padding:12px; color:white; font-weight:700 }
+  #chatBody{ background:white; height:300px; overflow:auto; padding:12px; font-size:14px }
+  #chatFooter{ padding:10px; background:#fafafa; display:flex; gap:8px }
+  #chatFooter input{ flex:1; padding:10px; border-radius:8px; border:1px solid #eee }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">BookNest</div>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="cart.html">Cart</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="payment.html">Payment</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </nav>
+  </div>
+
+  <div class="container">
+    <div class="panel">
+      <h2 style="margin:0 0 8px; color:var(--pink)">Help & Support</h2>
+      <p style="color:#666; margin:0 0 12px">Choose how you'd like to connect with BookNest support</p>
+
+      <div class="options">
+        <button onclick="openChat()">💬 Message (Chat)</button>
+        <button class="call" onclick="callSupport()">📞 Call Support</button>
+      </div>
+
+      <div style="margin-top:18px; color:#666">Call will attempt to open the phone dialer. On desktop it may open a calling app.</div>
+    </div>
+  </div>
+
+  <!-- Chat modal -->
+  <div id="chatModal">
+    <div id="chatHeader">Support Chat</div>
+    <div id="chatBody"></div>
+    <div id="chatFooter">
+      <input id="msgInput" placeholder="Type your message..." />
+      <button onclick="send()">Send</button>
+    </div>
+  </div>
+
+<script>
+  if(!localStorage.getItem('bn_logged_in')){ alert('Please login'); window.location.href='login.html' }
+  function logout(){ localStorage.removeItem('bn_logged_in'); alert('Logged out'); window.location.href='login.html' }
+
+  function openChat(){
+    document.getElementById('chatModal').style.display='block';
+    initChat();
+  }
+
+  function callSupport(){
+    // Tips: change number to real support if you have one
+    const supportNumber = '+919999999999';
+    alert('Attempting to call ' + supportNumber + ' (demo)');
+    window.location.href = 'tel:' + supportNumber;
+  }
+
+  // Simple chat logic with canned replies
+  const chatBody = document.getElementById('chatBody');
+  function initChat(){
+    chatBody.innerHTML = '';
+    addBot('Hi! I am BookNest support. How can I help you? Try: "order status", "refund", "payment issue"');
+  }
+  function addBot(text){
+    const d = document.createElement('div');
+    d.style.margin='10px 0';
+    d.innerHTML = `<div style="background:#f6f6f6; padding:10px; border-radius:8px; display:inline-block; max-width:92%">${text}</div>`;
+    chatBody.appendChild(d); chatBody.scrollTop = chatBody.scrollHeight;
+  }
+  function addUser(text){
+    const d = document.createElement('div');
+    d.style.margin='10px 0; text-align:right';
+    d.innerHTML = `<div style="background:var(--pink); color:white; padding:10px; border-radius:8px; display:inline-block; max-width:92%">${text}</div>`;
+    chatBody.appendChild(d); chatBody.scrollTop = chatBody.scrollHeight;
+  }
+  function send(){
+    const input = document.getElementById('msgInput');
+    const v = input.value.trim(); if(!v) return;
+    addUser(v); input.value='';
+    setTimeout(()=>{
+      const q = v.toLowerCase();
+      if(q.includes('order') && q.includes('status')) addBot('For order status, please provide your order id. (Demo: no real orders)');
+      else if(q.includes('refund')) addBot('Refunds take 5-7 business days. Provide order id to proceed.');
+      else if(q.includes('payment')) addBot('Please retry the payment or try another card. For demo, payments are simulated.');
+      else addBot('Thanks for your message. Our human agent will contact you soon (demo).');
+    },700);
+  }
+</script>
+</body>
+</html>

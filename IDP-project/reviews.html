@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>BookNest - Reviews</title>
+<style>
+  :root{--pink:#ff2d8a}
+  *{box-sizing:border-box}
+  body{ margin:0; font-family:Inter,Arial,sans-serif; background:url('https://images.unsplash.com/photo-1512820790803-83ca734da794') no-repeat center center/cover; color:var(--pink) }
+  .topbar{ width:100%; background:rgba(255,255,255,0.95); display:flex; align-items:center; justify-content:space-between; padding:12px 24px; box-shadow:0 6px 18px rgba(0,0,0,0.12); position:sticky; top:0; }
+  .brand{ font-size:20px; font-weight:700; color:var(--pink) }
+  nav a{ margin:0 10px; color:var(--pink); text-decoration:none; font-weight:700 }
+  .container{ max-width:900px; margin:32px auto; padding:0 20px; }
+  .panel{ background:#fff; border-radius:12px; padding:18px; box-shadow:0 10px 26px rgba(0,0,0,0.12) }
+  .review{ border-bottom:1px dashed #f2f2f2; padding:12px 0; }
+  textarea{ width:100%; padding:10px; border-radius:8px; border:1px solid #eee; min-height:90px }
+  button{ background:var(--pink); color:white; border:none; padding:10px 14px; border-radius:8px; cursor:pointer; font-weight:700 }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">BookNest</div>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="cart.html">Cart</a>
+      <a href="payment.html">Payment</a>
+      <a href="help.html">Help</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </nav>
+  </div>
+
+  <div class="container">
+    <div class="panel">
+      <h2 style="margin:0 0 8px; color:var(--pink)">Reviews & Feedback</h2>
+      <p style="color:#666; margin:0 0 12px">Share feedback about BookNest or read reviews from others.</p>
+
+      <div style="margin-bottom:12px">
+        <textarea id="revText" placeholder="Write your review..."></textarea>
+        <div style="text-align:right; margin-top:8px">
+          <button onclick="submitReview()">Post review</button>
+        </div>
+      </div>
+
+      <div id="listReviews"></div>
+    </div>
+  </div>
+
+<script>
+  if(!localStorage.getItem('bn_logged_in')){ alert('Please login'); window.location.href='login.html' }
+
+  function logout(){ localStorage.removeItem('bn_logged_in'); alert('Logged out'); window.location.href='login.html' }
+
+  function getReviews(){ return JSON.parse(localStorage.getItem('bn_reviews')||'[]') }
+  function renderReviews(){
+    const list = getReviews();
+    const container = document.getElementById('listReviews'); container.innerHTML='';
+    if(list.length===0){ container.innerHTML = '<p style="color:#777">No reviews yet.</p>'; return; }
+    list.slice().reverse().forEach(r=>{
+      const div = document.createElement('div'); div.className='review';
+      const who = r.name || 'Anonymous';
+      div.innerHTML = `<strong style="color:#333">${who}</strong><div style="color:#666; margin-top:6px">${r.text}</div><div style="color:#aaa; font-size:12px; margin-top:6px">${new Date(r.date).toLocaleString()}</div>`;
+      container.appendChild(div);
+    });
+  }
+
+  function submitReview(){
+    const text = document.getElementById('revText').value.trim();
+    if(!text){ alert('Type something'); return; }
+    const user = JSON.parse(localStorage.getItem('bn_logged_in')||'{}');
+    const reviews = getReviews();
+    reviews.push({name:user.name || user.email, text, date: new Date()});
+    localStorage.setItem('bn_reviews', JSON.stringify(reviews));
+    document.getElementById('revText').value='';
+    renderReviews();
+  }
+
+  renderReviews();
+</script>
+</body>
+</html>
